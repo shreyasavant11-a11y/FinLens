@@ -1,0 +1,21 @@
+{
+  "test_start": "2018-01-01",
+  "results": {
+    "Majority class": {
+      "accuracy": 0.5617,
+      "macro_f1": 0.2398
+    },
+    "Rule: trailing vol only": {
+      "accuracy": 0.5707,
+      "macro_f1": 0.4492
+    },
+    "Logistic regression": {
+      "accuracy": 0.5733,
+      "macro_f1": 0.4923
+    },
+    "Random forest": {
+      "accuracy": 0.506,
+      "macro_f1": 0.4668
+    }
+  }
+}
