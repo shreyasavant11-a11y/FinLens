@@ -1,4 +1,4 @@
-from typing import List, Literal, Optional
+from typing import Dict, List, Literal, Optional
 from pydantic import BaseModel, Field, field_validator
 
 
@@ -33,7 +33,20 @@ class RiskContributor(BaseModel):
     contribution: float          # share of total portfolio risk, e.g. 0.60 = 60%
 
 
+class CrisisScenario(BaseModel):
+    name: str
+    start: str
+    end: str
+    total_return: float          # e.g. -0.39 = -39%
+    max_drawdown: float          # e.g. -0.52 = -52%
+    annualized_volatility: float
+    worst_3m_score: float
+    worst_3m_ends: str
+    risk_level: Literal["Low", "Medium", "High"]
+
+
 class RiskResponse(BaseModel):
+    # --- the 7 fields agreed with the team ---
     risk_level: Literal["Low", "Medium", "High"]
     portfolio_value: float
     annualized_volatility: float  # 0.20 means 20%
@@ -41,3 +54,8 @@ class RiskResponse(BaseModel):
     sharpe_ratio: float
     risk_contributors: List[RiskContributor] = Field(default_factory=list)
     explanation: List[str] = Field(default_factory=list)
+
+    # --- optional extras (safe for consumers that ignore them) ---
+    risk_probabilities: Dict[str, float] = Field(default_factory=dict)
+    crisis_risk_level: Optional[Literal["Low", "Medium", "High"]] = None
+    crisis_scenarios: List[CrisisScenario] = Field(default_factory=list)

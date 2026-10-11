@@ -35,6 +35,7 @@ import {
 } from "./api/portfolioApi";
 
 import "./App.css";
+import RiskDashboard from "./components/RiskDashboard";
 
 const CHART_COLORS = [
   "#38bdf8",
