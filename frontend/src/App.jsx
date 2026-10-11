@@ -36,7 +36,8 @@ import {
 
 import "./App.css";
 import RiskDashboard from "./components/RiskDashboard";
-
+import StrategyLab from "./components/StrategyLab";
+import CrashLab from "./components/CrashLab";
 const CHART_COLORS = [
   "#38bdf8",
   "#2dd4bf",
@@ -296,6 +297,17 @@ function App() {
             <BriefcaseBusiness size={17} />
             Portfolios
           </a>
+          
+<a className="nav-link" href="#risk-intelligence">
+  Risk Intelligence
+</a>
+<a className="nav-link" href="#strategy-lab">
+  Strategy Lab
+</a>
+<a className="nav-link" href="#crash-lab">
+  Crash Lab
+</a>
+
         </nav>
 
         <div className="topbar-right">
@@ -741,6 +753,29 @@ function App() {
             </button>
           </div>
         </section>
+
+        
+<section
+  id="risk-intelligence"
+  style={{ scrollMarginTop: 90, marginTop: 40 }}
+>
+  <RiskDashboard />
+</section>
+
+<section
+  id="strategy-lab"
+  style={{ scrollMarginTop: 90, marginTop: 40 }}
+>
+  <StrategyLab />
+</section>
+
+<section
+  id="crash-lab"
+  style={{ scrollMarginTop: 90, marginTop: 40 }}
+>
+  <CrashLab />
+</section>
+
 
         <footer className="app-footer">
           <span>
