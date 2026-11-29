@@ -2,22 +2,7 @@ import React, { useState } from "react";
 import { analyzeRisk } from "../api/riskApi";
 import RiskCharts from "./RiskCharts";
 
-const defaultPortfolio = {
-    holdings: [
-        {
-            symbol: "RELIANCE.NS",
-            quantity: 10,
-        },
-        {
-            symbol: "TCS.NS",
-            quantity: 5,
-        },
-    ],
-    investment_amount: 100000,
-    risk_preference: "moderate",
-    period: "1y",
-    benchmark: "^NSEI",
-};
+
 
 function formatCurrency(value) {
     if (value === null || value === undefined || isNaN(value)) {
@@ -83,9 +68,34 @@ export default function RiskDashboard({
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
-    const portfolioToAnalyze = portfolio || defaultPortfolio;
+    const riskPreferenceMap = {
+        low: "conservative",
+        medium: "moderate",
+        high: "aggressive",
+    };
+
+    const normalizedPreference = String(
+        portfolio?.risk_preference || "moderate"
+    ).trim().toLowerCase();
+
+    const portfolioToAnalyze = portfolio
+        ? {
+              ...portfolio,
+              risk_preference:
+                  riskPreferenceMap[normalizedPreference] ||
+                  (["conservative", "moderate", "aggressive"].includes(
+                      normalizedPreference
+                  )
+                      ? normalizedPreference
+                      : "moderate"),
+          }
+        : null;
 
     const handleAnalyzeRisk = async () => {
+        if (!portfolioToAnalyze?.holdings?.length) {
+    setError("No saved portfolio found. Please save your holdings first.");
+    return;
+}
         setLoading(true);
         setError("");
 
@@ -118,7 +128,7 @@ export default function RiskDashboard({
             <div className="risk-dashboard-header">
                 <div>
                     <p className="dashboard-eyebrow">
-                        MEMBER 2 • RISK INTELLIGENCE
+                        • RISK INTELLIGENCE
                     </p>
 
                     <h1>Portfolio Risk Analysis</h1>

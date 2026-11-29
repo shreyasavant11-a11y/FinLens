@@ -20,14 +20,19 @@ export async function analyzeRisk(data) {
         return response.data;
     } catch (error) {
         console.error("Risk analysis API error:", error);
+if (error.response) {
+    const detail = error.response.data?.detail;
 
-        if (error.response) {
-            throw new Error(
-                error.response.data?.message ||
-                error.response.data?.detail ||
-                "Risk analysis failed."
-            );
-        }
+    const message = Array.isArray(detail)
+        ? detail.map(item =>
+            `${item.loc?.join(".")}: ${item.msg}`
+          ).join("; ")
+        : typeof detail === "string"
+            ? detail
+            : JSON.stringify(detail || error.response.data);
+
+    throw new Error(message || "Risk analysis failed.");
+}
 
         throw new Error(
             "Unable to connect to the backend. Make sure Express is running."

@@ -759,7 +759,8 @@ function App() {
   id="risk-intelligence"
   style={{ scrollMarginTop: 90, marginTop: 40 }}
 >
-  <RiskDashboard />
+<RiskDashboard portfolio={portfolios[0] || null} />
+
 </section>
 
 <section
