@@ -1720,3 +1720,117 @@ a:focus-visible {
         align-self: center;
     }
 }
+
+
+/* Updated text visibility changes */
+
+
+.risk-dashboard {
+  
+    color: #e8eef8;
+}
+
+.dashboard-eyebrow {
+    opacity: 1;
+    color: #aebfd3;
+}
+
+.dashboard-description {
+    opacity: 1;
+    color: #c0cddd;
+}
+
+.risk-summary-text {
+    opacity: 1;
+    color: #c0cddd;
+}
+
+.risk-score-circle span {
+    opacity: 1;
+    color: #c0cddd;
+}
+
+/* Risk metric cards */
+.metric-label {
+    opacity: 1;
+    color: #b9c9dc;
+}
+
+.metric-value {
+    color: #f1f5fb;
+}
+
+.metric-description {
+    opacity: 1;
+    color: #b0c1d5;
+}
+
+/* Chart headings and descriptions */
+.section-header h3 {
+    color: #edf3fb;
+}
+
+.section-header p {
+    opacity: 1;
+    color: #b7c7da;
+}
+
+.contribution-label {
+    color: #d5e0ed;
+}
+
+.visual-metric-title {
+    opacity: 1;
+    color: #b9c9dc;
+}
+
+.visual-metric-value {
+    color: #f1f5fb;
+}
+
+.empty-chart {
+    opacity: 1;
+    color: #c0cddd;
+}
+
+/* Explanation section */
+.explanation-list li {
+    color: #d5e0ed;
+}
+
+.no-explanation {
+    opacity: 1;
+    color: #b9c9dc;
+}
+
+/* Empty, loading and error messages */
+.risk-empty-state,
+.risk-loading,
+.risk-error {
+    color: #d5e0ed;
+}
+
+.risk-empty-state p,
+.risk-error p {
+    opacity: 1;
+    color: #b9c9dc;
+}
+
+/* Portfolio dashboard summaries */
+.subtitle,
+.panel-heading p,
+.snapshot-copy span,
+.snapshot-note p,
+.chart-note,
+.stat-muted,
+.portfolio-form small {
+    color: #b0c1d5;
+}
+
+.stat-label {
+    color: #b9c9dc;
+}
+
+.app-footer {
+    color: #a3b5ca;
+}
